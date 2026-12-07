@@ -2,6 +2,9 @@
 
 浏览器里即开即玩的经典俄罗斯方块，原生 JavaScript + Canvas，零依赖、无构建步骤，核心规则带完整单元测试。
 
+> **在线试玩**：<https://xiaobai691.github.io/tetris/>
+> **源码仓库**：<https://github.com/xiaobai691/tetris>
+
 | 桌面端 | 移动端 |
 | --- | --- |
 | ![桌面端预览](docs/preview.png) | ![移动端预览](docs/mobile.png) |
