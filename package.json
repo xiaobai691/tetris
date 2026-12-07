@@ -1,0 +1,16 @@
+{
+  "name": "tetris",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A polished, dependency-free Tetris built with vanilla JavaScript and Canvas.",
+  "keywords": [
+    "tetris",
+    "canvas",
+    "game",
+    "javascript"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}

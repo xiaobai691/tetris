@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#070b18" />
+<title>俄罗斯方块 · Tetris</title>
+<meta name="description" content="纯前端俄罗斯方块：SRS 旋转、暂存、幽灵方块、7-bag 随机与触屏操作。" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a1024'/%3E%3Crect x='5' y='5' width='10' height='10' rx='2' fill='%232dd4ff'/%3E%3Crect x='17' y='5' width='10' height='10' rx='2' fill='%23b47cff'/%3E%3Crect x='5' y='17' width='10' height='10' rx='2' fill='%2334d399'/%3E%3Crect x='17' y='17' width='10' height='10' rx='2' fill='%23ffd93d'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="logo">TETRIS<small>俄罗斯方块</small></div>
+    <div class="top-actions">
+      <button class="icon-btn" id="sound-btn" type="button" aria-label="关闭音效" title="关闭音效">🔊</button>
+      <button class="icon-btn" id="pause-btn" type="button" aria-label="暂停" title="暂停 (P)">⏸</button>
+    </div>
+  </header>
+
+  <div class="game">
+
+    <section class="box hold-box" aria-label="暂存方块">
+      <h2>暂存 <kbd>C</kbd></h2>
+      <canvas id="hold" width="120" height="110" aria-hidden="true"></canvas>
+    </section>
+
+    <section class="box stats-box" aria-label="游戏数据">
+      <div class="stat"><span>得分</span><strong id="score">0</strong></div>
+      <div class="stat"><span>最高</span><strong id="best">0</strong></div>
+      <div class="stat"><span>消行</span><strong id="lines">0</strong></div>
+      <div class="stat"><span>等级</span><strong id="level">1</strong></div>
+    </section>
+
+    <section class="stage">
+      <canvas id="board" width="300" height="600" aria-label="俄罗斯方块游戏区域"></canvas>
+      <div class="overlay" id="overlay">
+        <div class="overlay-card">
+          <p class="eyebrow" id="overlay-sub">准备好了吗</p>
+          <h1 id="overlay-title">俄罗斯方块</h1>
+          <p class="overlay-text" id="overlay-text">← → 移动 · ↑ 旋转 · 空格 瞬降<br />C 暂存 · P 暂停</p>
+          <button class="btn primary" id="overlay-btn" type="button">开始游戏</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="box next-box" aria-label="接下来的方块">
+      <h2>接下来</h2>
+      <canvas id="next" width="120" height="300" aria-hidden="true"></canvas>
+    </section>
+
+  </div>
+
+  <div class="touch" id="touch" aria-label="触屏控制">
+    <button class="touch-btn" type="button" data-action="left" aria-label="左移">←</button>
+    <button class="touch-btn" type="button" data-action="cw" aria-label="顺时针旋转">↻</button>
+    <button class="touch-btn" type="button" data-action="right" aria-label="右移">→</button>
+    <button class="touch-btn" type="button" data-action="down" aria-label="下移">↓</button>
+    <button class="touch-btn" type="button" data-action="hold" aria-label="暂存">H</button>
+    <button class="touch-btn accent" type="button" data-action="drop" aria-label="瞬降">⇓</button>
+  </div>
+
+  <footer class="foot">
+    <span>SRS 旋转 · 7-bag 随机 · 幽灵方块 · 纯前端零依赖</span>
+  </footer>
+
+</div>
+
+<script src="js/tetris.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
